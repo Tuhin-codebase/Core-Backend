@@ -1,38 +1,54 @@
-// console.log("Hello node.js i am Tuhin ali ");
-// const fs = require("fs");
-// function init() {
-//   fs.writeFile("output.txt", "Hello i am output.txt file ", (err) => {
-//     console.log(err);
-//   });
-// }
-
-// init();
-
 const http = require("http");
 
 const server = http.createServer((req, res) => {
-  if (req.url == "/") {
-    res.setHeader("Content-Type", "text/html");
-    res.write("<html>");
-    res.write("<head><title>server </title> </head>");
+  if (req.url === "/") {
     res.write(`
-    <body> 
-    <form action="/submit/deteles" method="post"  >
-    <h1>Enter Your information </h1>
-    <input type="text" name="userName" placeholder="Enter Your Name" />
-    <input type="email" name="userEamil" placeholder="Email" />
-    <input type="password" name="userPassword" placeholder="password" />
-    <input type="radio" name="gender" value"male"  />
-    <input type="radio" name="gender" value"Female"  />
-    <input type="submit" value="submit" />
-    <i
-    </form> 
-    </body>`);
-    res.write("</html>");
-    res.end();
-  } else if (req.url == "/submit/deteles") {
-    res.setHeader("location", "/");
-    res.end();
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Practise Set</title>
+    </head>
+    <body>
+        <nav>
+            <ul style="display: flex ; justify-content: center; align-items: center; gap: 20px;" >
+                <li><a href="/home" style="text-decoration: none; font-size: 20px; font-weight: bold;" >Home</a></li>
+                <li><a href="/men" style="text-decoration: none; font-size: 20px; font-weight: bold;" >Men</a></li>
+                <li><a href="/women" style="text-decoration: none; font-size: 20px; font-weight: bold;" >Women</a></li>
+                <li><a href="/kids" style="text-decoration: none; font-size: 20px; font-weight: bold;" >Kids</a></li>
+                <li><a href="cart" style="text-decoration: none; font-size: 20px; font-weight: bold;" >Cart</a></li>
+            </ul>
+        </nav>
+    </body>
+  </html>
+`);
+    return res.end();
+  } else if (req.url == "/home") {
+    res.write(`
+      <h1> Welcome To Home page </h1>
+      `);
+    return res.end();
+  } else if (req.url == "/men") {
+    res.write(`
+      <h1> Welcome To mane page </h1>
+      `);
+    return res.end();
+  } else if (req.url == "/women") {
+    res.write(`
+      <h1> Welcome To women page </h1>
+      `);
+    return res.end();
+  } else if (req.url == "/kids") {
+    res.write(`
+      <h1> Welcome To kids page </h1>
+      `);
+    return res.end();
+  } else if (req.url == "/cart") {
+    res.write(`
+      <h1> Welcome To cart page </h1>
+      `);
+    return res.end();
   }
 });
 
